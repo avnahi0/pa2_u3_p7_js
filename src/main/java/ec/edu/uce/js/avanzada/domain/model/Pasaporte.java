@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -30,8 +31,9 @@ public class Pasaporte {
 
     //@OneToOne
     //@OneToOne(cascade = CascadeType.PERSIST) // En casacada se va a afectar a la entidad padre, si se elimina el hijo se elimina el padre
-    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}) // En casacada se va a afectar a la entidad padre, si se elimina el hijo se elimina el padre
-    @JoinColumn(name = "pasa_id_persona") // Nombre de la columna que hace referencia a la entidad padre
+    //@OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.EAGER) // En casacada se va a afectar a la entidad padre, si se elimina el hijo se elimina el padre, Carga por defecto es EAGER, si se elimina el hijo se elimina el padre
+    @OneToOne(cascade = {CascadeType.MERGE, CascadeType.PERSIST}, fetch = FetchType.LAZY) // En casacada se va a afectar a la entidad padre, si se elimina el hijo se elimina el padre, Carga por defecto es EAGER, si se elimina el hijo se elimina el padre, no trae la relacion con la entidad padre hasta que se invoque el metodo getPersona()
+    @JoinColumn(name = "pasa_id_persona") 
     private Persona persona; // Relacion con la entidad padre
 
     public Integer getId() {

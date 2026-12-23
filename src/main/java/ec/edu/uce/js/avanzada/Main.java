@@ -20,7 +20,6 @@ public class Main implements QuarkusApplication {
 
     @Inject
     private PasaporteService pasaporteService;
-
     public static void main(String... args) {
         Quarkus.run(Main.class, args);
     }
@@ -49,7 +48,7 @@ public class Main implements QuarkusApplication {
         pasaporte.setPersona(persona2);
 
         this.pasaporteService.guardar(pasaporte);
-
+ 
         // Insertar persona con pasaporte
         Persona persona3 = new Persona();
         persona3.setNombre("Felix");
@@ -63,21 +62,31 @@ public class Main implements QuarkusApplication {
         pasaporte2.setPersona(persona3);
 
         this.pasaporteService.guardar(pasaporte2);
- */
+ 
+        */
+
         Optional<Persona> persona4 = this.personaService.buscarPorId(3);
         if (persona4.isPresent()) {
-            System.out.println("Persona encontrada: " + persona4.get().getNombre());
+            System.out.println("Persona encontrada");
         } else {
-            System.out.println("Persona no encontrada");
+            System.out.println("Persona no encontrada \n");
         }
 
         Optional<Pasaporte> pasaporte3 = this.pasaporteService.buscarPorId(1);
         if (pasaporte3.isPresent()) {
-            System.out.println("Pasaporte encontrado: " + pasaporte3.get().getNumero());
+            System.out.println("Pasaporte encontrado");
         } else {
-            System.out.println("Pasaporte no encontrado");
+            System.out.println("Pasaporte no encontrado \n");
         }
+ 
+        //Persona persona5 = pasaporte3.get().getPersona();
+        //System.out.println("Persona asociada al pasaporte: " + persona5);
+    
+        System.out.println(pasaporte3.get().getNumero());
+        System.out.println(pasaporte3.get().getFechaEmision());
 
+
+        System.out.println("\n");
         return 0;
     }
 
