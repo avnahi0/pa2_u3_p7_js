@@ -1,12 +1,14 @@
 package ec.edu.uce.js.avanzada;
 
 import java.time.LocalDate;
-import java.util.Optional;
+import java.util.List;
 
+import ec.edu.uce.js.avanzada.application.ClienteService;
 import ec.edu.uce.js.avanzada.application.PasaporteService;
+import ec.edu.uce.js.avanzada.application.PedidoService;
 import ec.edu.uce.js.avanzada.application.PersonaService;
-import ec.edu.uce.js.avanzada.domain.model.Pasaporte;
-import ec.edu.uce.js.avanzada.domain.model.Persona;
+import ec.edu.uce.js.avanzada.domain.model.Cliente;
+import ec.edu.uce.js.avanzada.domain.model.Pedido;
 import io.quarkus.runtime.Quarkus;
 import io.quarkus.runtime.QuarkusApplication;
 import io.quarkus.runtime.annotations.QuarkusMain;
@@ -20,6 +22,13 @@ public class Main implements QuarkusApplication {
 
     @Inject
     private PasaporteService pasaporteService;
+
+    @Inject
+    private ClienteService clienteService;
+
+    @Inject
+    private PedidoService pedidoService;
+
     public static void main(String... args) {
         Quarkus.run(Main.class, args);
     }
@@ -27,64 +36,40 @@ public class Main implements QuarkusApplication {
     @Override
     public int run(String... args) throws Exception {
         System.out.println("\n Inicio unidad III \n");
-/* 
-        // Insertar persona sin pasaporte
-        Persona persona = new Persona();
-        persona.setNombre("Joss");
-        persona.setCedula("1728732999");
 
-        this.personaService.guardar(persona);
+        /*
+         * //Insertar cliente sin pedidos
+         * Cliente cliente = new Cliente();
+         * cliente.setNombre("Joss");
+         * cliente.setCedula("1723456789");
+         * 
+         * this.clienteService.guardar(cliente);
+         */
+        // Insertar cliente con pedidos
+        Cliente cliente2 = new Cliente();
+        cliente2.setNombre("avnahi");
+        cliente2.setCedula("172354815");
 
-        // Insertar persona con pasaporte
-        Persona persona2 = new Persona();
-        persona2.setNombre("avnahi");
-        persona2.setCedula("1726063850");
+        Pedido pedido1 = new Pedido();
+        pedido1.setNumero("NUM 001");
+        pedido1.setFecha(LocalDate.now());
+        pedido1.setCliente(cliente2);
 
-        this.personaService.guardar(persona2);
+        Pedido pedido2 = new Pedido();
+        pedido2.setNumero("NUM 002");
+        pedido2.setFecha(LocalDate.now());
+        pedido2.setCliente(cliente2);
 
-        Pasaporte pasaporte = new Pasaporte();
-        pasaporte.setNumero("123456789");
-        pasaporte.setFechaEmision(LocalDate.now());
-        pasaporte.setPersona(persona2);
+        Pedido pedido3 = new Pedido();
+        pedido3.setNumero("NUM 003");
+        pedido3.setFecha(LocalDate.now());
+        pedido3.setCliente(cliente2);
 
-        this.pasaporteService.guardar(pasaporte);
- 
-        // Insertar persona con pasaporte
-        Persona persona3 = new Persona();
-        persona3.setNombre("Felix");
-        persona3.setCedula("1726063850");
+        cliente2.setPedidos(List.of(pedido1, pedido2, pedido3));
 
-        //this.personaService.guardar(persona3);
+        this.clienteService.guardar(cliente2);
 
-        Pasaporte pasaporte2 = new Pasaporte();
-        pasaporte2.setNumero("123456789");
-        pasaporte2.setFechaEmision(LocalDate.now());
-        pasaporte2.setPersona(persona3);
-
-        this.pasaporteService.guardar(pasaporte2);
- 
-        */
-
-        Optional<Persona> persona4 = this.personaService.buscarPorId(3);
-        if (persona4.isPresent()) {
-            System.out.println("Persona encontrada");
-        } else {
-            System.out.println("Persona no encontrada \n");
-        }
-
-        Optional<Pasaporte> pasaporte3 = this.pasaporteService.buscarPorId(1);
-        if (pasaporte3.isPresent()) {
-            System.out.println("Pasaporte encontrado");
-        } else {
-            System.out.println("Pasaporte no encontrado \n");
-        }
- 
-        //Persona persona5 = pasaporte3.get().getPersona();
-        //System.out.println("Persona asociada al pasaporte: " + persona5);
-    
-        System.out.println(pasaporte3.get().getNumero());
-        System.out.println(pasaporte3.get().getFechaEmision());
-
+        System.out.println(cliente2.getPedidos());
 
         System.out.println("\n");
         return 0;
